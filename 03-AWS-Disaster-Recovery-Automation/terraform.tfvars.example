@@ -1,0 +1,2 @@
+﻿aws_region         = "ap-south-1"
+backup_bucket_name = "replace-with-globally-unique-backup-bucket-name"

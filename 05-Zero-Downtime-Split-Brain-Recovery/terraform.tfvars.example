@@ -1,0 +1,2 @@
+﻿aws_region      = "ap-south-1"
+secondary_region = "ap-southeast-1"

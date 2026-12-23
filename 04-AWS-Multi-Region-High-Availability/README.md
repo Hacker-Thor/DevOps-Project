@@ -1,150 +1,84 @@
-\# AWS Multi-Region High Availability
+\# AWS Multi-Region Networking Foundation with Terraform
 
 
 
-\## Overview
+\## Objective
 
-
-
-This project demonstrates how to design a highly available AWS architecture across multiple geographic regions.
-
-
-
-The objective is to reduce service disruption during regional failures and understand how traffic can be redirected to healthy infrastructure in another region.
-
-
-
-\## Objectives
-
-
-
-\- Understand AWS high availability concepts.
-
-\- Learn multi-region architecture design.
-
-\- Configure health checks and traffic routing.
-
-\- Understand regional failover strategies.
-
-\- Explore data replication and consistency.
-
-\- Identify availability and disaster recovery trade-offs.
-
-
-
-\## Technology Stack
-
-
-
-\- \*\*Cloud Provider:\*\* Amazon Web Services (AWS)
-
-\- \*\*DNS and Traffic Routing:\*\* Amazon Route 53
-
-\- \*\*Compute:\*\* Amazon EC2
-
-\- \*\*Networking:\*\* Amazon VPC
-
-\- \*\*Load Balancing:\*\* Application Load Balancer
-
-\- \*\*Database:\*\* Amazon RDS
-
-\- \*\*Monitoring:\*\* Amazon CloudWatch
-
-\- \*\*Infrastructure as Code:\*\* Terraform
-
-\- \*\*Version Control:\*\* Git and GitHub
+Build a foundation for private connectivity between two AWS regions.
 
 
 
 \## Architecture
 
+\- Primary region: ap-south-1
 
+\- Secondary region: ap-southeast-1
 
-The planned architecture includes:
+\- Primary VPC: 10.40.0.0/16
 
+\- Secondary VPC: 10.41.0.0/16
 
+\- Cross-region VPC peering.
 
-\- A primary AWS region.
+\- Peering acceptance in the secondary region.
 
-\- A secondary AWS region.
-
-\- Independent network infrastructure in each region.
-
-\- Application instances in both regions.
-
-\- Health checks and traffic-routing policies.
-
-\- A defined database replication and failover strategy.
+\- Routes in both VPC main route tables.
 
 
 
-\## Implementation
+\## Implemented
+
+\- Two regional VPC definitions.
+
+\- Non-overlapping CIDR ranges.
+
+\- Cross-region VPC peering connection.
+
+\- Routes for communication between the VPC CIDR ranges.
 
 
 
-1\. Select primary and secondary AWS regions.
+\## Current limitations
 
-2\. Design network infrastructure in both regions.
+\- No EC2 instances, load balancers or databases.
 
-3\. Deploy application infrastructure.
+\- No Route 53 failover or health checks.
 
-4\. Configure health checks.
+\- No automated application failover.
 
-5\. Implement Route 53 traffic-routing policies.
+\- No data replication or consistency design.
 
-6\. Define data replication requirements.
+\- VPC peering is not transitive.
 
-7\. Simulate a primary-region failure.
-
-8\. Validate traffic redirection and recovery.
+\- Network connectivity has not been tested in AWS.
 
 
 
-\## Security Considerations
+\## Validation
+
+\- Terraform formatting completed.
+
+\- Terraform initialization completed.
+
+\- Terraform validation successful.
 
 
 
-\- Apply consistent security controls across regions.
+\## Cost and Security
 
-\- Use least-privilege IAM permissions.
+\- No AWS resources have been deployed.
 
-\- Encrypt data and backups.
+\- VPC resources can incur charges if deployed in applicable configurations.
 
-\- Restrict network access.
-
-\- Monitor regional infrastructure.
-
-\- Protect DNS and failover configuration.
-
-
-
-\## Testing and Evidence
-
-
-
-Evidence will be added after implementation:
-
-
-
-\- Infrastructure deployment in both regions.
-
-\- Health-check results.
-
-\- Failover test results.
-
-\- Traffic-routing validation.
-
-\- Recovery and availability observations.
+\- Review network access and routing before deployment.
 
 
 
 \## Project Status
 
-
-
-\*\*Status:\*\* Planned — implementation not yet completed.
+Terraform multi-region networking foundation created and locally validated.
 
 
 
-This repository will be updated as the project progresses.
+AWS deployment and connectivity testing NOT completed.
 
