@@ -1,84 +1,106 @@
-\# AWS Multi-Region Networking Foundation with Terraform
+﻿# AWS Multi-Region Networking Foundation with Terraform
 
+## Overview
 
+This project defines a foundational multi-region AWS network configuration using Terraform.
 
-\## Objective
+It creates separate VPC definitions in two AWS regions and configures VPC peering resources and routes to establish a cross-region connectivity foundation.
 
-Build a foundation for private connectivity between two AWS regions.
+## Objectives
 
+- Define a primary AWS VPC.
+- Define a secondary AWS VPC in another region.
+- Use non-overlapping CIDR ranges.
+- Configure cross-region VPC peering.
+- Define routes between the VPC networks.
+- Demonstrate multi-region infrastructure configuration using Terraform.
 
+## Architecture
 
-\## Architecture
+```mermaid
+flowchart TB
+    subgraph Primary["Primary Region - ap-south-1"]
+        VPC1[VPC - 10.40.0.0/16]
+        Request[VPC Peering Request]
+        Route1[Route to 10.41.0.0/16]
+        VPC1 --> Request
+        VPC1 --> Route1
+    end
 
-\- Primary region: ap-south-1
+    subgraph Secondary["Secondary Region - ap-southeast-1"]
+        VPC2[VPC - 10.41.0.0/16]
+        Accepter[VPC Peering Accepter]
+        Route2[Route to 10.40.0.0/16]
+        VPC2 --> Accepter
+        VPC2 --> Route2
+    end
 
-\- Secondary region: ap-southeast-1
+    Request <--> Accepter
+    Route1 -.-> VPC2
+    Route2 -.-> VPC1
+```
 
-\- Primary VPC: 10.40.0.0/16
+*Diagram represents the intended Terraform networking configuration, not verified cross-region connectivity.*
 
-\- Secondary VPC: 10.41.0.0/16
+## Implemented Components
 
-\- Cross-region VPC peering.
+| Component | Purpose |
+|---|---|
+| Primary VPC | Defines the 10.40.0.0/16 network in ap-south-1. |
+| Secondary VPC | Defines the 10.41.0.0/16 network in ap-southeast-1. |
+| AWS provider configurations | Define regional provider configurations. |
+| VPC peering request | Defines the cross-region peering request. |
+| VPC peering accepter | Defines acceptance of the peering request. |
+| Route resources | Define routes between the two VPC CIDR ranges. |
 
-\- Peering acceptance in the secondary region.
+## Terraform Project Structure
 
-\- Routes in both VPC main route tables.
+- `providers.tf` - Primary and secondary AWS provider configuration.
+- `variables.tf` - Regional and network variables.
+- `main.tf` - VPC, peering and routing resources.
+- `outputs.tf` - Infrastructure outputs.
+- `terraform.tfvars.example` - Example configuration.
+- `.terraform.lock.hcl` - Provider dependency lock file.
+- `.gitignore` - Local file exclusions.
 
+## Validation
 
+Run from this project directory:
 
-\## Implemented
+```bash
+terraform init -backend=false -input=false
+terraform fmt -check
+terraform validate
+```
 
-\- Two regional VPC definitions.
+**Local validation result:** Formatting and Terraform validation passed.
 
-\- Non-overlapping CIDR ranges.
+## Networking and Security Considerations
 
-\- Cross-region VPC peering connection.
+- VPC CIDR ranges must not overlap.
+- VPC peering does not provide transitive routing.
+- Security groups and network ACLs must permit required traffic.
+- Peering routes alone do not prove application connectivity.
+- Cross-region data transfer can incur AWS charges.
 
-\- Routes for communication between the VPC CIDR ranges.
+## Limitations
 
+- No EC2 or application workloads.
+- No database replication.
+- No Route 53 health checks or DNS failover.
+- No automated regional failover.
+- No tested application availability.
+- No live cross-region connectivity verification.
 
+## Future Enhancements
 
-\## Current limitations
+- Deploy workloads in both regions.
+- Implement health checks and DNS failover.
+- Design database replication.
+- Add monitoring and failover automation.
+- Test regional failure and recovery scenarios.
+- Document actual recovery objectives.
 
-\- No EC2 instances, load balancers or databases.
+## Current Status
 
-\- No Route 53 failover or health checks.
-
-\- No automated application failover.
-
-\- No data replication or consistency design.
-
-\- VPC peering is not transitive.
-
-\- Network connectivity has not been tested in AWS.
-
-
-
-\## Validation
-
-\- Terraform formatting completed.
-
-\- Terraform initialization completed.
-
-\- Terraform validation successful.
-
-
-
-\## Cost and Security
-
-\- No AWS resources have been deployed.
-
-\- VPC resources can incur charges if deployed in applicable configurations.
-
-\- Review network access and routing before deployment.
-
-
-
-\## Project Status
-
-Terraform multi-region networking foundation created and locally validated.
-
-
-
-AWS deployment and connectivity testing NOT completed.
-
+**Multi-region networking foundation created and locally validated. AWS deployment, cross-region connectivity testing and high-availability verification NOT completed.**

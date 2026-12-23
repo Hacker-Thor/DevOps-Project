@@ -1,255 +1,102 @@
 ﻿# AWS Infrastructure with Terraform
 
-
-
 ## Overview
 
+This project defines a foundational AWS network infrastructure using Terraform Infrastructure as Code (IaC).
 
+It demonstrates VPC creation, public and private subnet separation, internet gateway configuration, route tables and security group foundations.
 
-This project demonstrates Infrastructure as Code (IaC) using Terraform to define AWS networking infrastructure.
+## Objectives
 
-
-
-The goal is to build a structured, maintainable, and security-conscious AWS foundation using reusable Terraform configuration.
-
-
-
-## Project Objectives
-
-
-
-- Build AWS infrastructure using Terraform.
-
-- Understand Infrastructure as Code principles.
-
-- Configure VPC networking and subnet segmentation.
-
-- Manage infrastructure through variables and outputs.
-
-- Apply basic network security practices.
-
-- Validate Terraform configuration before deployment.
-
-
-
-## Technology Stack
-
-
-
-| Technology | Purpose |
-
-|---|---|
-
-| Amazon Web Services (AWS) | Cloud platform |
-
-| Terraform | Infrastructure as Code |
-
-| HCL | Infrastructure configuration |
-
-| Git and GitHub | Version control |
-
-| PowerShell | Local development environment |
-
-
+- Build a reusable AWS VPC foundation.
+- Separate public and private network segments.
+- Configure public internet routing.
+- Define security groups for network access control.
+- Manage infrastructure through Terraform.
 
 ## Architecture
 
+```mermaid
+flowchart TB
+    Internet((Internet))
+    IGW[Internet Gateway]
+    VPC[VPC - 10.10.0.0/16]
 
+    subgraph Public["Public Subnet - 10.10.1.0/24"]
+        PublicRT[Public Route Table]
+        PublicSG[Public Security Group]
+    end
 
-The Terraform configuration defines:
+    subgraph Private["Private Subnet - 10.10.2.0/24"]
+        PrivateRT[Private Route Table]
+        PrivateSG[Private Security Group]
+    end
 
-
-
-- **VPC:** Custom network with CIDR `10.10.0.0/16`.
-
-- **Public Subnet:** `10.10.1.0/24`.
-
-- **Private Subnet:** `10.10.2.0/24`.
-
-- **Internet Gateway:** Internet gateway attached to the VPC.
-
-- **Public Route Table:** Routes public subnet traffic through the Internet Gateway.
-
-- **Private Route Table:** No internet or NAT route is configured.
-
-- **Security Groups:** Separate security groups for public and private network components.
-
-
-
-The current configuration uses one Availability Zone. It is a foundational networking implementation, not a highly available production architecture.
-
-
-
-## Project Structure
-
-
-
-```text
-
-01-AWS-Infrastructure-with-Terraform/
-
-|-- .gitignore
-
-|-- .terraform.lock.hcl
-
-|-- main.tf
-
-|-- outputs.tf
-
-|-- providers.tf
-
-|-- variables.tf
-
-|-- terraform.tfvars.example
-
-`-- README.md
-
+    Internet --> IGW
+    IGW --> PublicRT
+    VPC --> Public
+    VPC --> Private
 ```
 
+*Diagram represents the Terraform configuration, not deployed AWS resources.*
 
+## Implemented Components
 
-## Implementation
+| Component | Purpose |
+|---|---|
+| VPC | Defines the 10.10.0.0/16 network. |
+| Public subnet | Defines the 10.10.1.0/24 public network. |
+| Private subnet | Defines the 10.10.2.0/24 private network. |
+| Internet Gateway | Provides an internet gateway attachment to the VPC. |
+| Public route table | Defines the public internet route. |
+| Private route table | Provides a separate private routing foundation. |
+| Security groups | Define separate public and private network access controls. |
 
-
+## Terraform Project Structure
 
 - `providers.tf` - Terraform and AWS provider configuration.
-
-- `main.tf` - VPC, subnets, routing, and security groups.
-
-- `variables.tf` - Input variable definitions.
-
+- `variables.tf` - Configurable input variables.
+- `main.tf` - AWS infrastructure resources.
 - `outputs.tf` - Infrastructure output definitions.
-
 - `terraform.tfvars.example` - Example variable values.
+- `.terraform.lock.hcl` - Provider dependency lock file.
+- `.gitignore` - Excludes local Terraform files and sensitive files.
 
-- `.terraform.lock.hcl` - Provider dependency lock information.
+## Validation
 
-- `.gitignore` - Excludes local state, credentials, and generated files.
+Run from this project directory:
 
-
-
-## Local Validation
-
-
-
-The following Terraform operations were completed locally:
-
-
-
-```powershell
-
+```bash
 terraform init -backend=false -input=false
-
-terraform fmt
-
+terraform fmt -check
 terraform validate
-
 ```
 
+**Local validation result:** Formatting and Terraform validation passed.
 
+## Security and Cost Considerations
 
-**Validation result:**
+- The private subnet has no NAT Gateway or internet egress route.
+- Security group rules should be reviewed before production use.
+- Public IPv4 addresses and deployed AWS resources may incur charges.
+- No workloads are included in the current configuration.
 
+## Limitations
 
+- One Availability Zone only.
+- No EC2 instances, application load balancer or RDS database.
+- No NAT Gateway.
+- No demonstrated high availability or production deployment.
+- No AWS connectivity or live infrastructure testing.
 
-```text
+## Future Enhancements
 
-Success! The configuration is valid.
+- Add private subnet egress where required.
+- Introduce application and database tiers.
+- Add load balancing and compute resources.
+- Add remote Terraform state and state locking.
+- Implement deployment and infrastructure testing.
 
-```
+## Current Status
 
-
-
-## Security Considerations
-
-
-
-- AWS credentials are not hardcoded in Terraform files.
-
-- Terraform state files are excluded from version control.
-
-- Sensitive variable files are excluded through `.gitignore`.
-
-- Public and private subnets provide network segmentation.
-
-- Security group ingress rules must be reviewed before deploying workloads.
-
-
-
-**Cost consideration:** The public subnet is configured to assign public IPv4 addresses to launched instances. AWS may charge for public IPv4 addresses and other deployed resources.
-
-
-
-## Current Limitations
-
-
-
-- Only one Availability Zone is configured.
-
-- No EC2 instances, NAT Gateway, Application Load Balancer, or RDS database are included.
-
-- The private subnet has no configured internet or NAT route.
-
-- Production deployment and security testing remain pending.
-
-- High availability and disaster recovery are outside this project's current scope.
-
-
-
-## Project Status
-
-
-
-**Status: Terraform configuration created and locally validated.**
-
-
-
-- Terraform initialization: Completed.
-
-- Terraform formatting: Completed.
-
-- Terraform validation: Passed.
-
-- AWS infrastructure deployment: NOT completed.
-
-- AWS resource verification: Pending.
-
-
-
-No AWS infrastructure has been provisioned by this project so far.
-
-
-
-## Future Improvements
-
-
-
-- Add multi-Availability Zone networking.
-
-- Implement controlled private subnet egress.
-
-- Introduce IAM roles and policies.
-
-- Add automated Terraform validation through CI/CD.
-
-- Implement remote state management with appropriate access controls.
-
-- Add deployment evidence after an approved deployment.
-
-
-
-## Repository
-
-
-
-GitHub: https://github.com/Hacker-Thor/DevOps-Project
-
-
-
----
-
-
-
-**Note:** This project is an evolving infrastructure engineering portfolio project. Its documentation reflects the implementation and verification completed so far.
-
-
+**Terraform configuration created and locally validated. AWS deployment and live infrastructure verification NOT completed.**
