@@ -46,7 +46,7 @@ Hands-on projects exploring cloud infrastructure, Infrastructure as Code, automa
 
 
 
-## ðŸ‘¨â€ðŸ’» About This Repository
+##  About This Repository
 
 
 
@@ -84,7 +84,7 @@ My goal is to understand real-world infrastructure challenges, design practical 
 
 
 
-## ðŸš€ Project Portfolio
+## Project Portfolio
 
 
 
@@ -114,7 +114,7 @@ Six AWS-focused projects, each with dedicated requirements, architecture, implem
 
 
 
-\[ðŸ“‚ View Project 01](./01-AWS-Infrastructure-with-Terraform/)
+\[View Project 01](./01-AWS-Infrastructure-with-Terraform/)
 
 
 
@@ -144,7 +144,7 @@ Six AWS-focused projects, each with dedicated requirements, architecture, implem
 
 
 
-\[ðŸ“‚ View Project 02](./02-AWS-Three-Tier-Architecture/)
+\[ View Project 02](./02-AWS-Three-Tier-Architecture/)
 
 
 
@@ -176,7 +176,7 @@ Six AWS-focused projects, each with dedicated requirements, architecture, implem
 
 
 
-\[ðŸ“‚ View Project 03](./03-AWS-Disaster-Recovery-Automation/)
+\[View Project 03](./03-AWS-Disaster-Recovery-Automation/)
 
 
 
@@ -244,7 +244,7 @@ Planned implementation:
 
 
 
-\[ðŸ“‚ View Project 05](./05-Zero-Downtime-Split-Brain-Recovery/)
+\[View Project 05](./05-Zero-Downtime-Split-Brain-Recovery/)
 
 
 
@@ -274,7 +274,7 @@ Planned implementation:
 
 
 
-\[ðŸ“‚ View Project 06](./06-AWS-Infrastructure-Security/)
+\[View Project 06](./06-AWS-Infrastructure-Security/)
 
 
 
@@ -282,7 +282,7 @@ Planned implementation:
 
 
 
-## ðŸ“Š Additional Project
+## Additional Project
 
 
 
@@ -334,7 +334,7 @@ A separate hands-on observability project exploring telemetry collection, proces
 
 
 
-## ðŸ› ï¸ Technology Stack
+## Technology Stack
 
 
 
@@ -368,7 +368,7 @@ A separate hands-on observability project exploring telemetry collection, proces
 
 
 
-## ðŸ“š Engineering Documentation
+##  Engineering Documentation
 
 
 
@@ -396,7 +396,7 @@ Each AWS project contains five dedicated engineering documents:
 
 
 
-## ðŸ“ˆ Portfolio Progress
+##  Portfolio Progress
 
 
 
@@ -424,7 +424,7 @@ Each AWS project contains five dedicated engineering documents:
 
 
 
-## ðŸŽ¯ Engineering Principles
+## Engineering Principles
 
 
 
@@ -458,7 +458,7 @@ Each AWS project contains five dedicated engineering documents:
 
 
 
-â­ Explore the projects and follow the engineering journey.
+Explore the projects and follow the engineering journey.
 
 
 
