@@ -95,3 +95,11 @@ The following controls remain future work:
 ## Current Status
 
 **Security control configuration defined and locally validated. AWS deployment and security verification NOT completed.**
+
+## Engineering documentation
+
+- [Requirements](docs/requirements.md)
+- [Architecture](docs/architecture.md)
+- [Implementation roadmap](docs/implementation-roadmap.md)
+- [Testing strategy](docs/testing-strategy.md)
+- [Cost and security review](docs/cost-and-security.md)

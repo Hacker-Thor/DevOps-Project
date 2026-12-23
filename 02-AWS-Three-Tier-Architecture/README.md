@@ -111,3 +111,11 @@ terraform validate
 ## Current Status
 
 **Three-tier network foundation created and locally validated. Application deployment, AWS deployment and live infrastructure testing NOT completed.**
+
+## Engineering documentation
+
+- [Requirements](docs/requirements.md)
+- [Architecture](docs/architecture.md)
+- [Implementation roadmap](docs/implementation-roadmap.md)
+- [Testing strategy](docs/testing-strategy.md)
+- [Cost and security review](docs/cost-and-security.md)

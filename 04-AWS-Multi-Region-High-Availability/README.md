@@ -104,3 +104,11 @@ terraform validate
 ## Current Status
 
 **Multi-region networking foundation created and locally validated. AWS deployment, cross-region connectivity testing and high-availability verification NOT completed.**
+
+## Engineering documentation
+
+- [Requirements](docs/requirements.md)
+- [Architecture](docs/architecture.md)
+- [Implementation roadmap](docs/implementation-roadmap.md)
+- [Testing strategy](docs/testing-strategy.md)
+- [Cost and security review](docs/cost-and-security.md)

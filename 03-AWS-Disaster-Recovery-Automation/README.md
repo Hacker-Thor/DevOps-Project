@@ -106,3 +106,11 @@ terraform validate
 ## Current Status
 
 **Backup infrastructure configuration defined and locally validated. Operational backup execution, restore testing and AWS deployment NOT completed.**
+
+## Engineering documentation
+
+- [Requirements](docs/requirements.md)
+- [Architecture](docs/architecture.md)
+- [Implementation roadmap](docs/implementation-roadmap.md)
+- [Testing strategy](docs/testing-strategy.md)
+- [Cost and security review](docs/cost-and-security.md)

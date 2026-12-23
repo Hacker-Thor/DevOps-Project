@@ -106,3 +106,11 @@ terraform validate
 ## Current Status
 
 **DynamoDB coordination-table foundation created and locally validated. Distributed coordination, automatic recovery and zero-downtime behavior NOT implemented or demonstrated.**
+
+## Engineering documentation
+
+- [Requirements](docs/requirements.md)
+- [Architecture](docs/architecture.md)
+- [Implementation roadmap](docs/implementation-roadmap.md)
+- [Testing strategy](docs/testing-strategy.md)
+- [Cost and security review](docs/cost-and-security.md)
