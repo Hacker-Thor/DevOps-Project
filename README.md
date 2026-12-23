@@ -222,12 +222,20 @@ Each AWS project contains five dedicated engineering documents:
 
 ---
 
+---
+
 <div align="center">
 
 ## Thanks for Visiting!
 
-**BUILDING | AUTOMATING | SECURING | LEARNING**
+<img src="https://img.shields.io/badge/CLOUD-ENGINEERING-232F3E?style=for-the-badge&logo=amazonaws&logoColor=white" />
 
-Explore the projects and follow the engineering journey.
+### BUILDING | AUTOMATING | SECURING | LEARNING
+
+*Turning ideas into infrastructure, and challenges into solutions.*
+
+**Explore the projects and follow the engineering journey.**
+
+[Back to Top](#aws--devops-engineering-portfolio)
 
 </div>
