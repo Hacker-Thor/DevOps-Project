@@ -189,4 +189,45 @@ Each AWS project contains five dedicated engineering documents:
 
 | Document | Purpose |
 |---|---|
-| Requirements
+| Requirements | Scope and technical requirements |
+| Architecture | Components and design decisions |
+| Implementation Roadmap | Planned development steps |
+| Testing Strategy | Validation and test approach |
+| Cost & Security | Cloud costs and security considerations |
+
+---
+
+## Portfolio Progress
+
+| Area | Current Status |
+|---|---|
+| Six AWS project structures | Created |
+| Engineering documentation | Published |
+| Terraform foundations | Locally validated |
+| AWS resource deployment | Not completed |
+| Split-brain application | Not implemented yet |
+| Observability prototype | Demonstrated locally |
+| 500K metrics/sec target | Unverified |
+
+---
+
+## Engineering Principles
+
+1. **Understand:** Identify the infrastructure problem.
+2. **Design:** Document architecture and trade-offs.
+3. **Build:** Implement solutions incrementally.
+4. **Validate:** Test configurations and functionality.
+5. **Secure:** Consider permissions, risks and costs.
+6. **Document:** Record results and limitations honestly.
+
+---
+
+<div align="center">
+
+## Thanks for Visiting!
+
+**BUILDING | AUTOMATING | SECURING | LEARNING**
+
+Explore the projects and follow the engineering journey.
+
+</div>
